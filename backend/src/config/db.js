@@ -1,13 +1,11 @@
 import mongoose from "mongoose";
 
+export const connectDB = async () => {
+  const mongoUri = process.env.MONGO_URL;
+  if (!mongoUri) {
+    throw new Error("MONGO_URL is not set in the backend environment.");
+  }
 
-const ConnectBD = async ()=> {
-    // Connect to MongoDB, then start server on port 8000
-    await mongoose.connect("mongodb://127.0.0.1:27017/MERN-YT")
-    .then(() => {
-        console.log("MongoDB connected");
-    })
-    .catch((error) => console.log(error.message));
-}
-
-export default ConnectBD;
+  await mongoose.connect(mongoUri);
+  console.log("MongoDB connected successfully.");
+};

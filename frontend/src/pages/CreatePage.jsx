@@ -43,7 +43,7 @@ const CreatePage = () => {
       if(error.response?.status === 429)
       {
         toast.error("Too many requests Please try after some time" , {
-          duration:4000, 
+          duration:4000,  
           icon:"👻",
         });
       }

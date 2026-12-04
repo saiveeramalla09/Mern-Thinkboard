@@ -1,7 +1,7 @@
 import mongoose from "mongoose";
 
 
-// create schema    
+// create schema        
 // create model on based above
 
 const noteSchema = new mongoose.Schema(

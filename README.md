@@ -2,8 +2,6 @@
 
 ThinkBoard is a full-stack notes application built using the MERN stack. It allows users to securely create, manage, update, and delete their personal notes.
 
-**Live Demo:** https://mern-thinkboard-q6g2.onrender.com/
-
 ## Features
 
 - User registration and login.

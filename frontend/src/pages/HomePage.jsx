@@ -1,8 +1,7 @@
 import Navbar from '../components/Navbar'
-import {use, useEffect, useState} from "react"
+import { useEffect, useState} from "react"
 import RateLimitedUI from '../components/RateLimitedUI';
 import NoteCard from '../components/NoteCard';
-import axios from "axios";
 import toast from "react-hot-toast";
 import api from '../lib/axios';
 import NotesNotFound from '../components/NotesNotFound';
@@ -21,7 +20,7 @@ const HomePage = () => {
         SetIsRateLimited(false);
       } catch (error) {
         console.log("Error while loading the data" , error);
-        if(error.status === 429)
+        if (error.response?.status === 429)
         {
           SetIsRateLimited(true); 
         }

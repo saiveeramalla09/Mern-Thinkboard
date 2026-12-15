@@ -1,8 +1,9 @@
 import Note from "../models/Note.js";
 
+
 export const Getallnotes = async (req, res) => {
   try {
-    const notes = await Note.find().sort({ createdAt: -1 }); // newest first
+    const notes = await Note.find({user: req.user.userId,}).sort({ createdAt: -1 }); // newest first
     res.status(200).json(notes);
   } catch (err) {
     console.error("Error in Getallnotes:", err);
@@ -12,7 +13,7 @@ export const Getallnotes = async (req, res) => {
 
 export const GetNoteById = async (req, res) => {
   try {
-    const note = await Note.findById(req.params.id);
+    const note = await Note.findOne({_id: req.params.id,user: req.user.userId,});
     if (!note) return res.status(404).json({ message: "No Note Found" });
     res.status(200).json(note);
   } catch (err) {
@@ -24,7 +25,11 @@ export const GetNoteById = async (req, res) => {
 export const Createnotes = async (req, res) => {
   try {
     const { title, content } = req.body;
-    const newNote = new Note({ title, content });
+    const newNote = new Note({
+    title,
+    content,
+    user: req.user.userId,
+    });
 
     const savedNote = await newNote.save();
     res.status(201).json(savedNote);
@@ -37,10 +42,19 @@ export const Createnotes = async (req, res) => {
 export const updateNotes = async (req, res) => {
   try {
     const { title, content } = req.body;
-    const updatedNote = await Note.findByIdAndUpdate(
-      req.params.id,
-      { title, content },
-      { returnDocument: "after" }
+    const updatedNote = await Note.findOneAndUpdate(
+      {
+        _id: req.params.id,
+        user: req.user.userId,
+      },
+      {
+        title,
+        content,
+      },
+      {
+        returnDocument: "after",
+        runValidators: true,
+      }
     );
 
     if (!updatedNote) {
@@ -58,7 +72,7 @@ export const updateNotes = async (req, res) => {
 
 export const deleteNotes = async (req, res) => {
   try {
-    const deletedNote = await Note.findByIdAndDelete(req.params.id);
+    const deletedNote = await Note.findOneAndDelete({_id: req.params.id,user: req.user.userId,});
 
     if (!deletedNote) {
       return res.status(404).json({ message: "Note not found" });

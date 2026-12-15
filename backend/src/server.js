@@ -1,5 +1,6 @@
 import express from "express";
 import notesRouter from "./routes/notesRoutes.js";
+import authRoutes from "./routes/authRoutes.js";
 import rateLimiter from "./middleware/ratelimiter.js";
 import { connectDB } from "./config/db.js";
 import dotenv from "dotenv"
@@ -37,7 +38,7 @@ app.use(rateLimiter);
 
 
 // Routes
-
+app.use("/api/auth", authRoutes);
 app.use("/api/notes", notesRouter);
 
 if(process.env.NODE_ENV === "production"){

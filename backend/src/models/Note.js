@@ -1,22 +1,27 @@
 import mongoose from "mongoose";
 
-
-// create schema        
-// create model on based above
-
 const noteSchema = new mongoose.Schema(
-    {
-    title : {
-        type : String,
-        required : true,
+  {
+    title: {
+      type: String,
+      required: true,
     },
-    content : {
-        type : String ,
-        required : true
+
+    content: {
+      type: String,
+      required: true,
     },
+
+    user: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "User",
+      required: true,
     },
-    {timestamps : true} // created at and updated at
-)
+  },
+  {
+    timestamps: true,
+  }
+);
 
 const Note = mongoose.model("Note", noteSchema);
 

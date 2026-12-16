@@ -3,6 +3,7 @@ import notesRouter from "./routes/notesRoutes.js";
 import authRoutes from "./routes/authRoutes.js";
 import rateLimiter from "./middleware/ratelimiter.js";
 import { connectDB } from "./config/db.js";
+import aiRoutes from "./routes/aiRoutes.js";
 import dotenv from "dotenv"
 import cors from "cors";
 import path from "path";
@@ -40,6 +41,7 @@ app.use(rateLimiter);
 // Routes
 app.use("/api/auth", authRoutes);
 app.use("/api/notes", notesRouter);
+app.use("/api/ai", aiRoutes);
 
 if(process.env.NODE_ENV === "production"){
     app.use(express.static(path.join(__dirname, "../frontend/dist")));
